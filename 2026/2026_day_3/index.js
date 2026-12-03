@@ -190,7 +190,7 @@ mapOfTreesArr.forEach((lineText, index) => {
   })
 });
 
-for (row in coordinatesOfTrees) {
+for (const row in coordinatesOfTrees) {
   const rowArray = coordinatesOfTrees[row];
 
   for (let index = 0; index < rowArray.length; index++) {
@@ -204,7 +204,7 @@ for (row in coordinatesOfTrees) {
       const isLeftBottomExists = followingRow?.find((c) => c == col);
       const isRightBottomExists = followingRow?.find((c) => c == followingCol )
 
-      if (followingRow && isLeftBottomExists && isRightBottomExists) {
+      if (isLeftBottomExists && isRightBottomExists) {
         squaresCount++;
       }
     }
