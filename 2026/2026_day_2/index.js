@@ -9,23 +9,37 @@ const ROBOT_PROGRAM = "bgoorobbooorrborgovoroggvvgvrrorbgrrrrrbgbbgovbgrrgrrrrov
 // test 3 > result: 35
 // const ROBOT_PROGRAM = "vvvvvv";
 
-let distance = 0;
-let activeWaypointPosition = 0;
+const COLORS = "roygbv";
 
-for (let index = 0; index < ROBOT_PROGRAM.length; index++) {
-  const programLetter = ROBOT_PROGRAM[index];
-  console.log('~~~')
-  console.log('programLetter', programLetter);
+// distance (1..6) from color index `from` to the next waypoint of color index `to`
+const distanceTo = (from, to) => ((to - from - 1 + 6) % 6) + 1;
 
-  // k is an absolute position; WAYPOINTS is a circular track, so wrap with %
-  for (let k = activeWaypointPosition + 1; k <= activeWaypointPosition + WAYPOINTS.length; k++) {
-    const waypointLetter = WAYPOINTS[k % WAYPOINTS.length];
+// Greedy: at each step pick the remaining color that moves the robot furthest.
+const rearrangeAndTravel = (program) => {
+  const counts = {};
+  for (const letter of program) counts[letter] = (counts[letter] || 0) + 1;
 
-    if (programLetter == waypointLetter) {
-      distance += k - activeWaypointPosition;
-      activeWaypointPosition = k;
-      break;
+  let position = 0; // index in COLORS, starts at red
+  let total = 0;
+
+  for (let step = 0; step < program.length; step++) {
+    let best = -1;
+    let bestDistance = 0;
+    for (const letter in counts) {
+      if (counts[letter] === 0) continue;
+      const target = COLORS.indexOf(letter);
+      const d = distanceTo(position, target);
+      if (d > bestDistance) {
+        bestDistance = d;
+        best = target;
+      }
     }
-
+    counts[COLORS[best]]--;
+    total += bestDistance;
+    position = best;
   }
-}
+
+  return total;
+};
+
+console.log('distance', rearrangeAndTravel(ROBOT_PROGRAM));
