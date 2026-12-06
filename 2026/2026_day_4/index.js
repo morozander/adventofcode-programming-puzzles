@@ -4044,7 +4044,7 @@ red (r), orange (o), yellow (y), green (g), blue (b), and violet (v).
 
 const COLORS = 'roygbv';
 
-const barcodeArr = barcode.trim().split(/\r?\n/);
+const barcodeArr = [barcode.trim().split(/\r?\n/).join("")];
 
 const result = [];
 
@@ -4080,9 +4080,6 @@ for (let index = 0; index < barcodeArr.length; index++) {
 
   result.push(minInstruction(barcode));
 }
-
-console.log('result', result);
-
 
 const sum = result.reduce((acc, curr) => {
   return acc += curr;
